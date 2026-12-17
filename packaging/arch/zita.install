@@ -1,0 +1,33 @@
+post_install() {
+  cat <<'EOF'
+==> Zita IME installed!
+    1. Stop any competing Wayland IME (e.g. fcitx5 / ibus) before enabling Zita.
+    2. (Optional) Copy sample config:
+         mkdir -p ~/.config/zita
+         cp /usr/share/zita/zita.conf.example ~/.config/zita/zita.conf
+    3. Enable and start the systemd user service:
+         systemctl --user daemon-reload
+         systemctl --user enable --now zita.service
+       (If your compositor does not export WAYLAND_DISPLAY to systemd, run:
+         systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP)
+    4. Shortcuts:
+         - Ctrl+Space : Master IME On/Off (Shift will not toggle while OFF)
+         - Lone Shift : Toggle Chinese (中) / English (EN) while active
+         - Tray click : Toggle Chinese / English (or re-enable from OFF)
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+==> Zita IME upgraded. Restart the user service to apply:
+      systemctl --user daemon-reload
+      systemctl --user restart zita.service
+EOF
+}
+
+pre_remove() {
+  cat <<'EOF'
+==> Remember to stop and disable the user service before/after removal:
+      systemctl --user disable --now zita.service
+EOF
+}

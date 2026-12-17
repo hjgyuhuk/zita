@@ -1,0 +1,33 @@
+# Zita configuration (~/.config/zita/zita.conf)
+# Lines starting with # are comments.
+
+# Rime shared data directory (default: auto-detect ~/.local/share/zita/rime-ice, then /usr/share/rime-data)
+# rime_shared_dir = /home/user/.local/share/zita/rime-ice
+
+# Rime user data directory (default: ~/.local/share/zita/rime-user)
+# rime_user_dir = /home/user/.local/share/zita/rime-user
+
+# Rime schema id (default: rime_ice if present, else pinyin_simp)
+# rime_schema = rime_ice
+
+# Font pattern passed to fcft (comma-separated fallback list)
+font = sans-serif:size=11
+
+# Colors in #RRGGBB or #RRGGBBAA
+bg_color = #28282bf5
+fg_color = #e6e6eaff
+border_color = #ffffff1a
+selected_bg_color = #4a7dffff
+selected_fg_color = #ffffffff
+preedit_color = #f9e2afff
+muted_color = #787880ff
+
+# Layout geometry (logical pixels)
+padding_x = 4
+padding_y = 4
+item_gap = 4
+layout = horizontal
+
+# Quick Chinese/English toggle shortcuts
+toggle_shift = true
+toggle_ctrl_space = true

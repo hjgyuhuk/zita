@@ -1,0 +1,15 @@
+[Unit]
+Description=Zita Minimal Native Wayland Chinese IME (librime + fcft + pixman)
+ConditionEnvironment=WAYLAND_DISPLAY
+After=graphical-session.target
+PartOf=graphical-session.target
+Conflicts=fcitx5.service fcitx5-session.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/zita
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

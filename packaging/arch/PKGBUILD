@@ -1,0 +1,65 @@
+# Maintainer: local
+pkgname=zita
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Minimal single-process native Wayland Chinese IME (Zig + librime + fcft + pixman)"
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=(
+  'librime'
+  'fcft'
+  'pixman'
+  'wayland'
+  'libxkbcommon'
+  'systemd-libs'
+  'glibc'
+)
+makedepends=(
+  'zig'
+  'wayland-protocols'
+  'pkgconf'
+)
+optdepends=(
+  'curl: auto-download rime-ice dictionary on first run'
+  'libarchive: extract rime-ice archive via bsdtar on first run'
+)
+options=('!debug')
+install=zita.install
+
+_project_root() {
+  realpath "${startdir}/../.."
+}
+
+build() {
+  local root
+  root="$(_project_root)"
+  cd "${root}"
+
+  ZIG_GLOBAL_CACHE_DIR="${srcdir}/zig-global-cache" \
+  zig build \
+    -Doptimize=ReleaseFast \
+    -Dstrip=true \
+    --cache-dir "${srcdir}/zig-local-cache" \
+    --prefix "${srcdir}/out"
+}
+
+check() {
+  local root
+  root="$(_project_root)"
+  cd "${root}"
+
+  ZIG_GLOBAL_CACHE_DIR="${srcdir}/zig-global-cache" \
+  zig build test \
+    --cache-dir "${srcdir}/zig-local-cache"
+}
+
+package() {
+  local root
+  root="$(_project_root)"
+
+  install -Dm755 "${srcdir}/out/bin/zita" "${pkgdir}/usr/bin/zita"
+  install -Dm644 "${root}/packaging/systemd/zita.service" \
+    "${pkgdir}/usr/lib/systemd/user/zita.service"
+  install -Dm644 "${root}/config/zita.conf.example" \
+    "${pkgdir}/usr/share/zita/zita.conf.example"
+}
