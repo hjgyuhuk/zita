@@ -1,4 +1,5 @@
 # Zita
+<img width="692" height="348" alt="image" src="https://github.com/user-attachments/assets/c455b9c6-da71-44b5-abf6-d1ae482c3046" />
 
 极简、单进程、低内存的原生 Linux Wayland 中文输入法，使用 Zig (`0.17+`) 编写，基于 `librime`、`fcft`、`pixman-1` 与 `libsystemd` (`sd-bus`)。
 
