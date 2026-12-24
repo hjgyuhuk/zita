@@ -354,6 +354,23 @@ pub fn main(init: std.process.Init.Minimal) !void {
     defer allocator.free(default_custom_body);
     try writeFileIfMissing(default_custom, default_custom_body);
 
+    // Disable rime-ice spelling_hints comments (normally stripped by corrector.lua,
+    // which is skipped because Zita omits librime-lua for minimal memory footprint).
+    if (std.mem.eql(u8, rime_paths.schema, "rime_ice")) {
+        const ice_custom = try std.fmt.allocPrintSentinel(
+            allocator,
+            "{s}/rime_ice.custom.yaml",
+            .{rime_paths.user_dir},
+            0,
+        );
+        defer allocator.free(ice_custom);
+        const ice_custom_body =
+            "patch:\n" ++
+            "  translator/spelling_hints: 0\n" ++
+            "  translator/always_show_comments: false\n";
+        try writeFileIfMissing(ice_custom, ice_custom_body);
+    }
+
     if (!c.fcft_init(c.FCFT_LOG_COLORIZE_AUTO, false, c.FCFT_LOG_CLASS_ERROR)) {
         return error.FcftInitFailed;
     }

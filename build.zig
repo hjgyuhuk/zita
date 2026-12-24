@@ -94,6 +94,9 @@ pub fn build(b: *std.Build) void {
         .name = "zita",
         .root_module = exe_mod,
     });
+    // Allow system shared libraries (e.g., Fedora glibc 2.44+) to reference glibc symbols
+    // newer than Zig's bundled stubs; resolved at runtime by the system dynamic linker.
+    exe.linker_allow_shlib_undefined = true;
     b.installArtifact(exe);
 
     const run_cmd = b.addRunArtifact(exe);
